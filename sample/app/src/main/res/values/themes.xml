@@ -1,0 +1,4 @@
+<resources>
+    <!-- Only the window before Compose draws: the app's colors come from SampleTheme. -->
+    <style name="Theme.MathExpressionSample" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

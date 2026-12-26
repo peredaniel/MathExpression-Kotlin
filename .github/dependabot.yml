@@ -1,10 +1,21 @@
 version: 2
+registries:
+  # The sample app's Android dependencies are only published there.
+  google-maven:
+    type: maven-repository
+    url: https://dl.google.com/dl/android/maven2/
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+  # The library and the sample app share the catalog in gradle/libs.versions.toml. The sample has its own Gradle
+  # wrapper, so that Android Studio can open it on its own.
   - package-ecosystem: gradle
-    directory: /
+    directories:
+      - /
+      - /sample
+    registries:
+      - google-maven
     schedule:
       interval: monthly

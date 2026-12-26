@@ -128,6 +128,18 @@ The two versions accept the same expressions and give the same results. The API 
 * The input is read as Unicode code points, while Swift reads characters (grapheme clusters). This only matters for operators or brackets with combining marks attached, which no expression should have.
 * Without a transformation, operands go through `String.toDoubleOrNull()` instead of Swift's `Double(_:)`, which read a few non-decimal spellings differently: `Infinity` is a number here, `inf` is one in Swift.
 
+## Sample app
+
+The [`sample`](sample) folder holds an Android app with two screens built on MathExpression: a calculator, and an evaluator that evaluates what you type, applies a choice of transformations, and highlights the part of an invalid expression that causes the problem. It builds the library from source.
+
+Open the `sample` folder in Android Studio and run the `app` configuration, or install it from the command line with a device or emulator connected:
+
+```sh
+./gradlew -p sample :app:installDebug
+```
+
+Every CI run also uploads the app's APK as an artifact.
+
 ## License
 
 MathExpression is available under the MIT license. See the [LICENSE](LICENSE) file for more information.
