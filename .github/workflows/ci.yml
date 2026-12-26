@@ -58,3 +58,23 @@ jobs:
           file: mathexpression/build/reports/kover/report.xml
           format: jacoco
           base-path: mathexpression/src/main/kotlin
+
+  sample:
+    name: Sample app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v6
+      # The runner's Android SDK lacks the compileSdk platform, which the Android Gradle plugin installs.
+      - name: Test, lint and build the sample app
+        run: ./gradlew -p sample :app:testDebugUnitTest :app:ktlintCheck :app:lintDebug :app:assembleDebug
+      - name: Upload the APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: sample-app
+          path: sample/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
