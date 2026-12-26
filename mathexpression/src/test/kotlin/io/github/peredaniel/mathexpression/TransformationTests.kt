@@ -159,8 +159,12 @@ class ExponentialTransformationTests {
         val (a, b) = listOf(Random.nextInt(0, 21), Random.nextInt(1, 7))
         // The bracket's value is spliced into the operand, so the transformation receives `a^-b`.
         val negative = power("$a^(-$b)")
-        assertEquals(power("1 / ($a^$b)"), negative)
-        assertEquals(1.0 / a.toDouble().pow(b), negative)
+        // `pow(a, -b)` and `1 / pow(a, b)` can differ in the last bit: Java's `pow` may be off by one unit in the last
+        // place (ulp), as for 9^-3. That is floating-point rounding, not the parser.
+        val expected = 1.0 / a.toDouble().pow(b)
+        val ulp = Math.ulp(expected)
+        assertEquals(power("1 / ($a^$b)"), negative, ulp)
+        assertEquals(expected, negative, ulp)
     }
 
     @Test
