@@ -1,3 +1,5 @@
+### 1.1.0 (unreleased)
+
 ### 1.0.0
 
 First release: a Kotlin port of [MathExpression 2.0 for Swift](https://github.com/peredaniel/MathExpression), with the same syntax, validation and results.
