@@ -1,0 +1,91 @@
+public final class io/github/peredaniel/mathexpression/InvalidExpressionException : java/lang/IllegalArgumentException {
+	public fun <init> (Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason;Lkotlin/ranges/IntRange;)V
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getRange ()Lkotlin/ranges/IntRange;
+	public final fun getReason ()Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason;
+}
+
+public abstract class io/github/peredaniel/mathexpression/InvalidExpressionException$Reason {
+}
+
+public final class io/github/peredaniel/mathexpression/InvalidExpressionException$Reason$EmptyExpression : io/github/peredaniel/mathexpression/InvalidExpressionException$Reason {
+	public static final field INSTANCE Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$EmptyExpression;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/peredaniel/mathexpression/InvalidExpressionException$Reason$EndsWithOperator : io/github/peredaniel/mathexpression/InvalidExpressionException$Reason {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$EndsWithOperator;
+	public static synthetic fun copy$default (Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$EndsWithOperator;Ljava/lang/String;ILjava/lang/Object;)Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$EndsWithOperator;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSymbol ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/peredaniel/mathexpression/InvalidExpressionException$Reason$InvalidConsecutiveOperators : io/github/peredaniel/mathexpression/InvalidExpressionException$Reason {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$InvalidConsecutiveOperators;
+	public static synthetic fun copy$default (Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$InvalidConsecutiveOperators;Ljava/lang/String;ILjava/lang/Object;)Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$InvalidConsecutiveOperators;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOperators ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/peredaniel/mathexpression/InvalidExpressionException$Reason$MisplacedBrackets : io/github/peredaniel/mathexpression/InvalidExpressionException$Reason {
+	public static final field INSTANCE Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$MisplacedBrackets;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/peredaniel/mathexpression/InvalidExpressionException$Reason$MissingOperator : io/github/peredaniel/mathexpression/InvalidExpressionException$Reason {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$MissingOperator;
+	public static synthetic fun copy$default (Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$MissingOperator;Ljava/lang/String;ILjava/lang/Object;)Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$MissingOperator;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCharacters ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/peredaniel/mathexpression/InvalidExpressionException$Reason$StartsWithNonSumOrSubtractionOperator : io/github/peredaniel/mathexpression/InvalidExpressionException$Reason {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$StartsWithNonSumOrSubtractionOperator;
+	public static synthetic fun copy$default (Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$StartsWithNonSumOrSubtractionOperator;Ljava/lang/String;ILjava/lang/Object;)Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$StartsWithNonSumOrSubtractionOperator;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSymbol ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/peredaniel/mathexpression/InvalidExpressionException$Reason$UnevenOpeningClosingBracketNumber : io/github/peredaniel/mathexpression/InvalidExpressionException$Reason {
+	public static final field INSTANCE Lio/github/peredaniel/mathexpression/InvalidExpressionException$Reason$UnevenOpeningClosingBracketNumber;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/peredaniel/mathexpression/MathExpression {
+	public static final field Companion Lio/github/peredaniel/mathexpression/MathExpression$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun evaluate ()D
+	public static final fun parseOrNull (Ljava/lang/String;)Lio/github/peredaniel/mathexpression/MathExpression;
+	public static final fun parseOrNull (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lio/github/peredaniel/mathexpression/MathExpression;
+}
+
+public final class io/github/peredaniel/mathexpression/MathExpression$Companion {
+	public final fun parseOrNull (Ljava/lang/String;)Lio/github/peredaniel/mathexpression/MathExpression;
+	public final fun parseOrNull (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lio/github/peredaniel/mathexpression/MathExpression;
+	public static synthetic fun parseOrNull$default (Lio/github/peredaniel/mathexpression/MathExpression$Companion;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/peredaniel/mathexpression/MathExpression;
+}
+
