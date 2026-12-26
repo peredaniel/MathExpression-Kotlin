@@ -67,10 +67,9 @@ tasks.test {
 
 mavenPublishing {
     publishToMavenCentral()
-    // Only releases are signed: snapshots and local publishing work without a key.
-    if (!version.toString().endsWith("SNAPSHOT")) {
-        signAllPublications()
-    }
+    // Releases must be signed and fail without a key. Snapshots are signed only if a key is configured, so
+    // `publishToMavenLocal` works without one.
+    signAllPublications()
     coordinates(artifactId = "mathexpression")
 
     pom {
