@@ -63,6 +63,9 @@ class ErrorPositionTests {
             Reason.EndsWithOperator("-") to "“-” needs a value after it.",
             Reason.MissingOperator("2(") to "An operator is missing between “2” and “(”.",
             Reason.MissingOperator("𝟙(") to "An operator is missing between “𝟙” and “(”.",
+            // Reasons built by hand, with fewer characters than expected.
+            Reason.MissingOperator("") to "An operator is missing between “” and “”.",
+            Reason.InvalidConsecutiveOperators("+") to "“” can't follow “+”.",
         ).map { (reason, message) ->
             dynamicTest(reason.toString()) {
                 val exception = InvalidExpressionException(reason, 0..0)

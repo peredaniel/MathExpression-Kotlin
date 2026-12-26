@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.dokka)
     alias(libs.plugins.ktlint)
     alias(libs.plugins.maven.publish)
+    alias(libs.plugins.kover)
 }
 
 kotlin {
@@ -102,4 +103,16 @@ mavenPublishing {
 
 ktlint {
     version = libs.versions.pinterest.ktlint
+}
+
+kover {
+    reports {
+        // `check` fails if line coverage drops below this. The tests cover every line today; the margin leaves room
+        // for defensive code that tests can't reach.
+        verify {
+            rule {
+                minBound(95)
+            }
+        }
+    }
 }
