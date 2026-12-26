@@ -11,8 +11,6 @@ MathExpression is a Kotlin library that parses and evaluates arithmetic expressi
 
 It runs on Android and on any JVM, can be used from Kotlin and Java, and is a port of [MathExpression for Swift](https://github.com/peredaniel/MathExpression): both versions accept the same expressions and give the same results.
 
-> **Work in progress:** version 1.0.0 is not on Maven Central yet.
-
 ## Documentation
 
 This README covers the syntax, validation and transformations. The API reference is on [javadoc.io](https://javadoc.io/doc/io.github.peredaniel/mathexpression), built with [Dokka](https://github.com/Kotlin/dokka) from the KDoc comments in the source. To build it locally, run `./gradlew :mathexpression:dokkaGeneratePublicationHtml` and open `mathexpression/build/dokka/html/index.html`.
@@ -69,7 +67,7 @@ There's nothing else to set up. The library doesn't use reflection, so R8 and Pr
 
 ### Snapshots
 
-Every change merged to `main` is published as a snapshot of the next version, such as `1.0.0-SNAPSHOT`. To try one, add the snapshot repository and use that version:
+Every change merged to `main` is published as a snapshot of the next version, whose version ends in `-SNAPSHOT`. To try one, add the snapshot repository and use that version:
 
 ```kotlin
 repositories {
