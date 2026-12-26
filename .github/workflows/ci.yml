@@ -31,3 +31,30 @@ jobs:
       - name: Build documentation
         if: matrix.java == '25'
         run: ./gradlew :mathexpression:dokkaGeneratePublicationHtml
+      - name: Report coverage
+        if: matrix.java == '25'
+        run: |
+          ./gradlew :mathexpression:koverXmlReport
+          python3 - mathexpression/build/reports/kover/report.xml <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import sys
+          import xml.etree.ElementTree as ET
+          report = ET.parse(sys.argv[1]).getroot()
+
+          def percent(element, kind):
+              counter = next(c for c in element.findall("counter") if c.get("type") == kind)
+              missed, covered = int(counter.get("missed")), int(counter.get("covered"))
+              return f"{100 * covered / (missed + covered):.1f}%" if missed + covered else "–"
+
+          print("### Coverage\n\n| File | Lines | Branches |\n|:--|--:|--:|")
+          for package in report.findall("package"):
+              for source in sorted(package.findall("sourcefile"), key=lambda s: s.get("name")):
+                  print(f"| {source.get('name')} | {percent(source, 'LINE')} | {percent(source, 'BRANCH')} |")
+          print(f"| **Total** | **{percent(report, 'LINE')}** | **{percent(report, 'BRANCH')}** |")
+          PY
+      - name: Upload coverage to Coveralls
+        if: matrix.java == '25'
+        uses: coverallsapp/github-action@v2
+        with:
+          file: mathexpression/build/reports/kover/report.xml
+          format: jacoco
+          base-path: mathexpression/src/main/kotlin

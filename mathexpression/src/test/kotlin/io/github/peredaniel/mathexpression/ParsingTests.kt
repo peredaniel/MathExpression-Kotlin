@@ -42,6 +42,7 @@ class ParsingTests {
             "1\t+ 2" to 3.0,
             "1 +\n2" to 3.0,
             "1\u00A0+\u20032" to 3.0,
+            "1\u000B+\u000C2\u0085" to 3.0,
         ).map { (input, expected) ->
             dynamicTest(quoted(input)) { assertEvaluates(expected, input) }
         }
@@ -64,6 +65,7 @@ class ParsingTests {
             "12 * 3 4" to Reason.MissingOperator("34"),
             "1 .5" to Reason.MissingOperator("1."),
             "½(1)" to Reason.MissingOperator("½("),
+            "Ⅻ(1)" to Reason.MissingOperator("Ⅻ("),
         ).map { (input, expected) ->
             dynamicTest(quoted(input)) { assertEquals(expected, invalidExpression(input)?.reason) }
         }
@@ -110,6 +112,9 @@ class ParsingTests {
 
         val depth = 10_000
         assertEvaluates(1.0, "(".repeat(depth) + "1" + ")".repeat(depth))
+
+        // Each bracket on the right leaves its left operand waiting on the stack, so the stack grows with the depth.
+        assertEvaluates((depth + 1).toDouble(), "1 + (".repeat(depth) + "1" + ")".repeat(depth))
     }
 
     @Test

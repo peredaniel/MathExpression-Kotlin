@@ -1,6 +1,7 @@
 # MathExpression for Kotlin
 
 [![CI](https://github.com/peredaniel/MathExpression-Kotlin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/peredaniel/MathExpression-Kotlin/actions/workflows/ci.yml)
+[![Coverage Status](https://coveralls.io/repos/github/peredaniel/MathExpression-Kotlin/badge.svg?branch=main)](https://coveralls.io/github/peredaniel/MathExpression-Kotlin?branch=main)
 [![License](https://img.shields.io/github/license/peredaniel/MathExpression-Kotlin)](LICENSE)
 
 MathExpression is a Kotlin library that parses and evaluates arithmetic expressions given as a `String`, such as `(3 + 4) * 9`. It tells you exactly why and where an expression is invalid. Operands that aren't numbers are handed to a *transformation* you provide, so expressions can contain variables, units or functions of your own.
